@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pygbag pygame-ce
+      - run: pip install pygbag pygame-ce pillow
       - run: python -m unittest discover -s tests
       - run: python build_web.py
       - run: cd web_build/build/web && zip -r ../../../jingle-flap-web.zip .
