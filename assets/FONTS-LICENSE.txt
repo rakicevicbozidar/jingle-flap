@@ -1,0 +1,6 @@
+LiberationSans-Regular.ttf and LiberationSans-Bold.ttf are Liberation fonts,
+Copyright (c) Red Hat, Inc., licensed under the SIL Open Font License 1.1
+(https://openfontlicense.org). They are redistributed unmodified.
+
+teamcity.png is the TeamCity logo supplied by the project owner. TeamCity and JetBrains
+are trademarks of JetBrains s.r.o.

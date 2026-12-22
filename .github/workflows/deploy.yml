@@ -1,0 +1,46 @@
+name: Build, deploy and release
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write     # needed to create a release
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pygbag pygame-ce
+      - run: python -m unittest discover -s tests
+      - run: python build_web.py
+      - run: cd web_build/build/web && zip -r ../../../jingle-flap-web.zip .
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web_build/build/web
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jingle-flap-web
+          path: jingle-flap-web.zip
+      - name: Create GitHub release (only when a version tag is pushed)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${{ github.ref_name }}" jingle-flap-web.zip --title "Jingle Flap ${{ github.ref_name }}" --generate-notes
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

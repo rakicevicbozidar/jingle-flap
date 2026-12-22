@@ -1,0 +1,46 @@
+/* Jingle Flap: responsive canvas + start screen. Injected into the pygbag page by build_web.py */
+html, body { margin: 0 !important; padding: 0 !important; height: 100% !important; overflow: hidden !important;
+  background: #0b1a33 !important; }
+/* the game is 900x600 (3:2): scale it to the largest size that fits ANY window, keep the aspect ratio */
+canvas, canvas#canvas {
+  position: fixed !important; inset: 0 !important; margin: auto !important;
+  width: min(100vw, 150vh) !important; height: min(66.6667vw, 100vh) !important;
+  max-width: none !important; max-height: none !important; border: 0 !important; outline: 0 !important;
+  touch-action: none; image-rendering: auto; }
+
+#jf-splash { position: fixed; inset: 0; z-index: 2147483000; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center; padding: 24px; box-sizing: border-box;
+  color: #fff6e0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: radial-gradient(120% 90% at 50% 0%, #26508f 0%, #14305d 45%, #0b1a33 100%);
+  transition: opacity .45s ease, visibility .45s; }
+#jf-splash.jf-hide { opacity: 0; visibility: hidden; pointer-events: none; }
+#jf-splash .jf-snow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+#jf-splash .jf-snow i { position: absolute; top: -12px; width: 6px; height: 6px; border-radius: 50%;
+  background: #fff; opacity: .8; animation: jf-fall linear infinite; }
+@keyframes jf-fall { to { transform: translate3d(var(--dx, 20px), 110vh, 0); } }
+#jf-splash .jf-card { position: relative; max-width: 560px; width: 100%; padding: clamp(20px, 5vw, 40px);
+  border-radius: 28px; background: rgba(10, 30, 28, .72); border: 3px solid #ffd166;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, .45); backdrop-filter: blur(6px); }
+#jf-splash .jf-logo { width: 72px; height: 72px; border-radius: 16px; display: block; margin: 0 auto 10px; }
+#jf-splash h1 { margin: 0; font-size: clamp(36px, 9vw, 68px); line-height: 1; letter-spacing: .02em; color: #ffd166;
+  text-shadow: 0 4px 0 #8a5a00, 0 8px 24px rgba(0, 0, 0, .4); }
+#jf-splash p.jf-sub { margin: 12px 0 22px; font-size: clamp(16px, 3.6vw, 22px); color: #dff1ff; }
+#jf-splash button { appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 800;
+  font-size: clamp(20px, 4.6vw, 28px); padding: 16px 38px; border-radius: 999px; color: #3a1d00;
+  background: linear-gradient(180deg, #ffe08a, #ffb923); box-shadow: 0 6px 0 #b9770e, 0 14px 30px rgba(0, 0, 0, .4);
+  transition: transform .12s ease, box-shadow .12s ease, opacity .2s; min-width: 240px; min-height: 56px; }
+#jf-splash button:hover:not(:disabled) { transform: translateY(-2px); }
+#jf-splash button:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 2px 0 #b9770e; }
+#jf-splash button:focus-visible { outline: 3px solid rgba(255,255,255,.85); outline-offset: 3px; }
+#jf-splash button:disabled { opacity: .75; cursor: progress; }
+#jf-splash button.jf-ready { animation: jf-pulse 1.6s ease-in-out infinite; }
+@keyframes jf-pulse { 50% { transform: scale(1.04); } }
+#jf-splash .jf-bar { height: 8px; width: min(320px, 70%); margin: 18px auto 0; border-radius: 99px;
+  background: rgba(255, 255, 255, .18); overflow: hidden; }
+#jf-splash .jf-bar b { display: block; height: 100%; width: 40%; border-radius: 99px; background: #7dd3fc;
+  animation: jf-load 1.3s ease-in-out infinite; }
+#jf-splash.jf-loaded .jf-bar { display: none; }
+@keyframes jf-load { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
+#jf-splash .jf-hint { margin-top: 18px; font-size: 14px; color: #b9cfe6; }
+@media (prefers-reduced-motion: reduce) {
+  #jf-splash .jf-snow i, #jf-splash button.jf-ready, #jf-splash .jf-bar b { animation: none; } }
